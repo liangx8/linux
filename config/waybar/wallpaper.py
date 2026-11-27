@@ -4,6 +4,7 @@ import pathlib
 import random
 import subprocess
 import os
+import os.path
 import mylog
 import counter
 import waybarcfg
@@ -12,10 +13,9 @@ import waybarcfg
 
     
 def listFiles(path):
-    cb = lambda x:path+x.name
     pn=pathlib.Path(path)
     if pn.exists():
-        return [cb(x) for x in pn.iterdir() if x.name.endswith('.png') or x.name.endswith('.jpg')]
+        return [x.name for x in pn.iterdir() if x.name.endswith('.png') or x.name.endswith('.jpg')]
     else:
         return None
 def newList(path,fn,logf):
@@ -31,11 +31,11 @@ def newList(path,fn,logf):
         for x in headcont:
             lf.write(x)
             lf.write('\n')
-    return conts[0]
+    return os.path.join(path,conts[0])
 
 
 def loadPic(path,logf):
-    fn=pathlib.Path(path+'pic-list.txt')
+    fn=pathlib.Path(os.path.join(path,'pic-list.txt'))
     if fn.exists():
         with fn.open() as lf:
             headcont=lf.readlines()
@@ -50,9 +50,9 @@ def loadPic(path,logf):
                     lf.writelines(headcont)
                 wpname=headcont[cur]
                 if wpname.endswith('\n'):
-                    return wpname[:-1]
+                    return os.path.join(path,wpname[:-1])
                 else:
-                    return wpname
+                    return os.path.join(path,wpname)
     return newList(path,fn,logf)
 class WallpaperAwww():
     '''{"wallpaper":{"path":"wallpaper path","count_total":10}},"log":{"file":"log file name"}}'''
