@@ -270,7 +270,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 //spawn-at-startup "systemctl" "--user" "import-environment" "PATH"
-spawn-at-startup "sh" "-c" "export PATH=\"$PATH:/home/user/go/bin\"; systemctl --user import-environment PATH; dbus-update-activation-environment --systemd PATH"
+//spawn-at-startup "sh" "-c" "export PATH=\"$PATH:/home/user/go/bin\"; systemctl --user import-environment PATH; dbus-update-activation-environment --systemd PATH"
 spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
 //spawn-at-startup "wpaperd" "-d"
@@ -336,6 +336,7 @@ window-rule {
     match app-id="mGBA"
     match app-id="desmume"
     match app-id="^PPSSPP"
+    match app-id="(?i)dosbox-x"
     open-floating true
     open-on-workspace "leisure"
 }
@@ -669,4 +670,8 @@ window-rule{
 window-rule{
     match app-id="mpv"
     open-on-workspace "ocason"
+}
+/-environment {
+SDL_VIDEODRIVER "wayland"
+SDL_IM_MODULE "fcitx"
 }

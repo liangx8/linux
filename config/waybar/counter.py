@@ -1,7 +1,8 @@
 import pathlib
 class Counter:
-    def __init__(self,name):
+    def __init__(self,name,top):
         self.__fname=name
+        self.__top=top
     def valueBeforeDec(self):
         fn=pathlib.Path(self.__fname)
         if fn.exists():
@@ -10,11 +11,11 @@ class Counter:
                 try:
                     cnt=int(line)
                 except:
-                    cnt=0
+                    cnt=self.__top
         else:
-            cnt=0
+            cnt=self.__top
         if cnt==0:
-            self.setValue(0xffff)
+            self.setValue(self.__top)
         else:
             self.setValue(cnt-1)
         return cnt

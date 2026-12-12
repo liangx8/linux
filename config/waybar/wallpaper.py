@@ -26,7 +26,7 @@ def newList(path,fn,logf):
     logf.info("新列表")
     random.shuffle(conts)
     total=len(conts)
-    headcont=[f"1,{total+1}"]+conts
+    headcont=["1"]+conts
     with fn.open('w') as lf:
         for x in headcont:
             lf.write(x)
@@ -34,18 +34,18 @@ def newList(path,fn,logf):
     return os.path.join(path,conts[0])
 
 
-def loadPic(path,logf):
-    fn=pathlib.Path(os.path.join(path,'pic-list.txt'))
+def loadPic(path,name,logf):
+    fn=pathlib.Path(os.path.join(path,name))
     if fn.exists():
         with fn.open() as lf:
             headcont=lf.readlines()
-        if len(headcont)>0:
-            scur,stotal=headcont[0].split(',')
-            cur=int(scur)
-            total=int(stotal)
+        size=len(headcont)
+        if size>0:
+            cur=int(headcont[0])
+            total=size-1
             cur=cur+1
             if cur<total:
-                headcont[0]=f'{cur},{stotal}'
+                headcont[0]=f'{cur}\n'
                 with fn.open('w') as lf:
                     lf.writelines(headcont)
                 wpname=headcont[cur]
@@ -59,19 +59,18 @@ class WallpaperAwww():
     def __init__(self,wpcfg,logname):
         self.__dir=wpcfg['path']
         self.__log=mylog.WaybarLog(logname)
-        self.__counter=counter.Counter('/tmp/wallpaper.count')
+        self.__counter=counter.Counter('/tmp/wallpaper.count',wpcfg.get('count_total',100))
         self.__cntnum=wpcfg.get('count_total',100)
+        self.__piclist=wpcfg.get('pic-list','pic-list.txt')
     def action(self):
         val=self.__counter.valueBeforeDec()
-        if val>self.__cntnum:
-            wp=loadPic(self.__dir,self.__log)
+        if val==0:
+            wp=loadPic(self.__dir,self.__piclist,self.__log)
             self.__log.info(f'运行awww 设置背景 {wp}')
             result = subprocess.run(['awww', 'img', '-t', 'random' ,wp], capture_output=True, text=True, check=True)
-            #self.__log.info(result)
-            self.__counter.setValue(self.__cntnum)
         self.__text=f'{val}'
     def atOnce(self):
-        wp=loadPic(self.__dir,self.__log)
+        wp=loadPic(self.__dir,self.__piclist,self.__log)
         self.__log.info(f'手动设置背景 {wp}')
         try:
             res=subprocess.run(['awww', 'img','--resize','fit', '-t', 'random' ,wp], capture_output=True, text=True, check=True)
