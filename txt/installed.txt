@@ -18,7 +18,6 @@ vorbis-tools      ogg encoder
    oggenc -q 3 -o file.ogg file.wav
    oggenc -a artist -t title -l album -G genre -c comment -o file.ogg file.wav
 qbittorrent-nox   用浏览器作为UI
-js60              javascript shell, 装visual studio code的依赖
 e2fsprogs         e2label ext4分区标签
 
 gnuplot			 画二维 

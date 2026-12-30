@@ -660,17 +660,6 @@ binds {
 /-client-side-decorations {
     enabled false
 }
-workspace "oss"
-workspace "leisure"
-workspace "ocason"
-window-rule{
-    match app-id="code-oss"
-    open-on-workspace "oss"
-}
-window-rule{
-    match app-id="mpv"
-    open-on-workspace "ocason"
-}
 /-environment {
 SDL_VIDEODRIVER "wayland"
 SDL_IM_MODULE "fcitx"
